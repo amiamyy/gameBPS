@@ -194,27 +194,59 @@ INSERT INTO levels (game_id, level_number, level_name, description, passing_scor
 (6, 2, 'Tebak Kata - Sedang', 'Istilah ekonomi dan data (8-12 huruf)', 75),
 (6, 3, 'Tebak Kata - Sulit', 'Terminologi statistik lanjutan', 80);
 
--- Insert sample Word Questions untuk Level 1-3 Tebak Kata
--- Level 1 (level_id = 10, assuming previous levels took 1-9)
-INSERT INTO word_questions (level_id, word_text, hint, points) VALUES
-(10, 'STATISTIK', 'Ilmu tentang pengumpulan dan analisis data', 10),
-(10, 'SENSUS', 'Pendataan penduduk nasional secara berkala', 10),
-(10, 'POPULASI', 'Jumlah penduduk suatu wilayah', 10),
-(10, 'EKONOMI', 'Ilmu tentang produksi dan konsumsi', 10),
-(10, 'INFLASI', 'Kenaikan harga barang secara umum', 10);
+-- Insert sample Word Questions untuk Tebak Kata
+-- CATATAN: Setelah menjalankan INSERT levels di atas, cek level_id yang sebenarnya dengan:
+-- SELECT level_id, level_name FROM levels WHERE game_id = 6;
+-- Lalu sesuaikan level_id di bawah ini sesuai hasil query
 
--- Level 2 (level_id = 11)
-INSERT INTO word_questions (level_id, word_text, hint, points) VALUES
-(11, 'DEMOGRAFI', 'Ilmu tentang kependudukan', 10),
-(11, 'PERDAGANGAN', 'Aktivitas jual beli barang dan jasa', 10),
-(11, 'PERTUMBUHAN', 'Peningkatan nilai dari waktu ke waktu', 10),
-(11, 'PRODUKTIVITAS', 'Kemampuan menghasilkan output', 10),
-(11, 'EKSPOR', 'Pengiriman barang ke luar negeri', 10);
+-- Contoh jika level_id untuk game 6 adalah 10, 11, 12:
+-- Level 1 Tebak Kata (ganti 10 dengan level_id sebenarnya)
+INSERT INTO word_questions (level_id, word_text, hint, points)
+SELECT l.level_id, 'STATISTIK', 'Ilmu tentang pengumpulan dan analisis data', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 1
+UNION ALL
+SELECT l.level_id, 'SENSUS', 'Pendataan penduduk nasional secara berkala', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 1
+UNION ALL
+SELECT l.level_id, 'POPULASI', 'Jumlah penduduk suatu wilayah', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 1
+UNION ALL
+SELECT l.level_id, 'EKONOMI', 'Ilmu tentang produksi dan konsumsi', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 1
+UNION ALL
+SELECT l.level_id, 'INFLASI', 'Kenaikan harga barang secara umum', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 1;
 
--- Level 3 (level_id = 12)
-INSERT INTO word_questions (level_id, word_text, hint, points) VALUES
-(12, 'INDEKS', 'Angka untuk mengukur perubahan relatif', 10),
-(12, 'TABULASI', 'Penyajian data dalam bentuk tabel', 10),
-(12, 'REGRESSION', 'Analisis hubungan antar variabel', 10),
-(12, 'SAMPLING', 'Pengambilan contoh dari populasi', 10),
-(12, 'KORELASI', 'Hubungan antara dua variabel', 10);
+-- Level 2 Tebak Kata
+INSERT INTO word_questions (level_id, word_text, hint, points)
+SELECT l.level_id, 'DEMOGRAFI', 'Ilmu tentang kependudukan', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 2
+UNION ALL
+SELECT l.level_id, 'PERDAGANGAN', 'Aktivitas jual beli barang dan jasa', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 2
+UNION ALL
+SELECT l.level_id, 'PERTUMBUHAN', 'Peningkatan nilai dari waktu ke waktu', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 2
+UNION ALL
+SELECT l.level_id, 'PRODUKTIVITAS', 'Kemampuan menghasilkan output', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 2
+UNION ALL
+SELECT l.level_id, 'EKSPOR', 'Pengiriman barang ke luar negeri', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 2;
+
+-- Level 3 Tebak Kata
+INSERT INTO word_questions (level_id, word_text, hint, points)
+SELECT l.level_id, 'INDEKS', 'Angka untuk mengukur perubahan relatif', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 3
+UNION ALL
+SELECT l.level_id, 'TABULASI', 'Penyajian data dalam bentuk tabel', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 3
+UNION ALL
+SELECT l.level_id, 'REGRESSION', 'Analisis hubungan antar variabel', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 3
+UNION ALL
+SELECT l.level_id, 'SAMPLING', 'Pengambilan contoh dari populasi', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 3
+UNION ALL
+SELECT l.level_id, 'KORELASI', 'Hubungan antara dua variabel', 10
+FROM levels l WHERE l.game_id = 6 AND l.level_number = 3;
