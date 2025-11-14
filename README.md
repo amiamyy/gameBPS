@@ -10,6 +10,7 @@ Website game edukasi interaktif untuk Badan Pusat Statistik dengan 3 jenis perma
   - 🎯 **Quiz Statistik Indonesia** - Pertanyaan seputar data BPS
   - 📊 **Tebak Data Indonesia** - Tebak angka statistik dengan akurat
   - 🧩 **Memory Match Statistik** - Cocokkan kartu data yang sama
+   - 🎲 **Tebak Angka** - Game cepat tebak angka (guest friendly)
 - **Sistem Level** - User harus menyelesaikan level 1 untuk unlock level berikutnya
 - **Tracking Progress** - Skor, level tertinggi, dan achievements
 - **Leaderboard** - Kompetisi dengan pemain lain
