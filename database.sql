@@ -21,8 +21,8 @@ CREATE TABLE users (
 CREATE TABLE games (
     game_id INT AUTO_INCREMENT PRIMARY KEY,
     game_name VARCHAR(100) NOT NULL,
-    -- ditambahkan 'guess_number' untuk game Tebak Angka, 'quick_math' untuk Hitung Cepat
-    game_type ENUM('quiz', 'tebak_data', 'memory_match', 'guess_number', 'quick_math') NOT NULL,
+    -- ditambahkan 'guess_number', 'quick_math', 'guess_word'
+    game_type ENUM('quiz', 'tebak_data', 'memory_match', 'guess_number', 'quick_math', 'guess_word') NOT NULL,
     description TEXT,
     thumbnail VARCHAR(255),
     is_active BOOLEAN DEFAULT TRUE,
@@ -66,6 +66,16 @@ CREATE TABLE data_questions (
     unit VARCHAR(50),
     hint TEXT,
     tolerance INT DEFAULT 5,
+    points INT DEFAULT 10,
+    FOREIGN KEY (level_id) REFERENCES levels(level_id) ON DELETE CASCADE
+);
+
+-- Tabel Word Questions (untuk Tebak Kata)
+CREATE TABLE word_questions (
+    word_question_id INT AUTO_INCREMENT PRIMARY KEY,
+    level_id INT NOT NULL,
+    word_text VARCHAR(100) NOT NULL,
+    hint TEXT,
     points INT DEFAULT 10,
     FOREIGN KEY (level_id) REFERENCES levels(level_id) ON DELETE CASCADE
 );
@@ -128,6 +138,10 @@ INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
 INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
 ('Hitung Cepat', 'quick_math', 'Latih kemampuan matematika dengan soal hitung cepat. Semakin cepat dan akurat, semakin tinggi skor!', 'quick_math.png');
 
+-- Tambahan: game baru "Tebak Kata" (guest-friendly, Hangman-style)
+INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
+('Tebak Kata', 'guess_word', 'Tebak kata tentang statistik dan ekonomi. Seperti permainan Hangman klasik!', 'guess_word.png');
+
 -- Insert Levels untuk Quiz Statistik (Game ID 1)
 INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
 (1, 1, 'Pemula - Mengenal Data Dasar', 'Pertanyaan dasar tentang statistik Indonesia', 70),
@@ -173,3 +187,34 @@ INSERT INTO levels (game_id, level_number, level_name, description, passing_scor
 (5, 1, 'Hitung Cepat - Mudah', '10 soal penjumlahan & pengurangan sederhana (angka 1-20). Waktu: 60 detik.', 60),
 (5, 2, 'Hitung Cepat - Sedang', '15 soal termasuk perkalian (angka 1-50). Waktu: 90 detik.', 70),
 (5, 3, 'Hitung Cepat - Sulit', '20 soal semua operasi matematika (angka 1-100). Waktu: 120 detik.', 80);
+
+-- Insert Levels untuk Tebak Kata (Game ID 6)
+INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
+(6, 1, 'Tebak Kata - Mudah', 'Kata-kata umum tentang statistik (5-8 huruf)', 70),
+(6, 2, 'Tebak Kata - Sedang', 'Istilah ekonomi dan data (8-12 huruf)', 75),
+(6, 3, 'Tebak Kata - Sulit', 'Terminologi statistik lanjutan', 80);
+
+-- Insert sample Word Questions untuk Level 1-3 Tebak Kata
+-- Level 1 (level_id = 10, assuming previous levels took 1-9)
+INSERT INTO word_questions (level_id, word_text, hint, points) VALUES
+(10, 'STATISTIK', 'Ilmu tentang pengumpulan dan analisis data', 10),
+(10, 'SENSUS', 'Pendataan penduduk nasional secara berkala', 10),
+(10, 'POPULASI', 'Jumlah penduduk suatu wilayah', 10),
+(10, 'EKONOMI', 'Ilmu tentang produksi dan konsumsi', 10),
+(10, 'INFLASI', 'Kenaikan harga barang secara umum', 10);
+
+-- Level 2 (level_id = 11)
+INSERT INTO word_questions (level_id, word_text, hint, points) VALUES
+(11, 'DEMOGRAFI', 'Ilmu tentang kependudukan', 10),
+(11, 'PERDAGANGAN', 'Aktivitas jual beli barang dan jasa', 10),
+(11, 'PERTUMBUHAN', 'Peningkatan nilai dari waktu ke waktu', 10),
+(11, 'PRODUKTIVITAS', 'Kemampuan menghasilkan output', 10),
+(11, 'EKSPOR', 'Pengiriman barang ke luar negeri', 10);
+
+-- Level 3 (level_id = 12)
+INSERT INTO word_questions (level_id, word_text, hint, points) VALUES
+(12, 'INDEKS', 'Angka untuk mengukur perubahan relatif', 10),
+(12, 'TABULASI', 'Penyajian data dalam bentuk tabel', 10),
+(12, 'REGRESSION', 'Analisis hubungan antar variabel', 10),
+(12, 'SAMPLING', 'Pengambilan contoh dari populasi', 10),
+(12, 'KORELASI', 'Hubungan antara dua variabel', 10);

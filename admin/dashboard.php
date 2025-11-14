@@ -13,6 +13,14 @@ $total_games = $conn->query($total_games_query)->fetch_assoc()['total'];
 $total_score_query = "SELECT SUM(score) as total FROM scores";
 $total_score = $conn->query($total_score_query)->fetch_assoc()['total'] ?? 0;
 
+// Get content management stats
+$total_games_count = $conn->query("SELECT COUNT(*) as total FROM games")->fetch_assoc()['total'];
+$total_levels_count = $conn->query("SELECT COUNT(*) as total FROM levels")->fetch_assoc()['total'];
+$total_questions_count = $conn->query("SELECT COUNT(*) as total FROM questions")->fetch_assoc()['total'];
+$total_data_questions_count = $conn->query("SELECT COUNT(*) as total FROM data_questions")->fetch_assoc()['total'];
+$total_word_questions_count = $conn->query("SELECT COUNT(*) as total FROM word_questions")->fetch_assoc()['total'];
+$total_all_questions = $total_questions_count + $total_data_questions_count + $total_word_questions_count;
+
 // Get recent players
 $recent_players = $conn->query("
     SELECT u.username, u.full_name, s.score, s.played_at, g.game_name
@@ -217,6 +225,30 @@ $all_users = $conn->query("
                     <h3><?php echo number_format($total_score); ?></h3>
                     <p>Total Skor</p>
                 </div>
+            </div>
+        </div>
+
+        <!-- Content Management Section -->
+        <div class="section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white;">
+            <h2 style="color: white; margin-bottom: 20px;">🛠️ Kelola Konten Game</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700;"><?php echo $total_games_count; ?></div>
+                    <div>Total Games</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700;"><?php echo $total_levels_count; ?></div>
+                    <div>Total Levels</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700;"><?php echo $total_all_questions; ?></div>
+                    <div>Total Soal</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="manage_games.php" class="btn" style="background: white; color: var(--primary); padding: 12px 24px; font-size: 1rem;">🎮 Kelola Games</a>
+                <a href="manage_levels.php" class="btn" style="background: white; color: var(--primary); padding: 12px 24px; font-size: 1rem;">📊 Kelola Levels</a>
+                <a href="manage_questions.php" class="btn" style="background: white; color: var(--primary); padding: 12px 24px; font-size: 1rem;">📝 Kelola Soal</a>
             </div>
         </div>
 

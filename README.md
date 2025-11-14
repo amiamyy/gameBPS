@@ -12,6 +12,7 @@ Website game edukasi interaktif untuk Badan Pusat Statistik dengan 3 jenis perma
   - 🧩 **Memory Match Statistik** - Cocokkan kartu data yang sama
   - 🎲 **Tebak Angka** - Game cepat tebak angka (guest friendly)
   - ⚡ **Hitung Cepat** - Latih kemampuan matematika dengan soal hitung cepat dan timer
+  - 🔤 **Tebak Kata** - Tebak kata seperti Hangman (guest friendly)
 - **Sistem Level** - User harus menyelesaikan level 1 untuk unlock level berikutnya
 - **Tracking Progress** - Skor, level tertinggi, dan achievements
 - **Leaderboard** - Kompetisi dengan pemain lain
@@ -23,6 +24,9 @@ Website game edukasi interaktif untuk Badan Pusat Statistik dengan 3 jenis perma
 - **Manajemen User** - Lihat dan kelola semua user
 - **Monitoring Game** - Aktivitas game real-time
 - **Top Players** - Ranking pemain terbaik
+- **Kelola Games** - CRUD untuk menambah, edit, hapus game
+- **Kelola Levels** - CRUD untuk mengelola level setiap game
+- **Kelola Soal** - CRUD untuk mengelola soal quiz, tebak data, dan tebak kata
 
 ## 🗂️ Struktur Folder
 
@@ -30,7 +34,10 @@ Website game edukasi interaktif untuk Badan Pusat Statistik dengan 3 jenis perma
 game2/
 ├── admin/                  # Panel Admin
 │   ├── dashboard.php      # Dashboard admin
-│   └── login.php          # Login admin
+│   ├── login.php          # Login admin
+│   ├── manage_games.php   # CRUD Games
+│   ├── manage_levels.php  # CRUD Levels
+│   └── manage_questions.php # CRUD Soal (quiz/data/word)
 ├── assets/
 │   ├── css/               # File CSS
 │   │   ├── landing.css    # Style landing page
@@ -48,7 +55,8 @@ game2/
 │   ├── tebak_data.php     # Game Tebak Data
 │   ├── memory_match.php   # Game Memory Match
 │   ├── guess_number.php   # Game Tebak Angka
-│   └── quick_math.php     # Game Hitung Cepat
+│   ├── quick_math.php     # Game Hitung Cepat
+│   └── guess_word.php     # Game Tebak Kata
 ├── includes/
 │   └── save_score.php     # Handler simpan skor
 ├── pages/
@@ -145,6 +153,64 @@ define('BASE_URL', 'http://localhost/game2/');
 4. Skor berdasarkan akurasi + bonus waktu tersisa
 5. Klik "Lewati" jika ingin skip soal
 
+### Tebak Kata
+1. Pilih "Tebak Kata"
+2. Baca petunjuk (hint) yang diberikan
+3. Tebak huruf dengan mengklik keyboard virtual
+4. Hindari salah tebak terlalu banyak (maksimal 6 kesalahan)
+5. Selesaikan semua kata untuk skor maksimal
+
+## 🔧 Panel Admin
+
+### Fitur CRUD Lengkap
+
+#### Kelola Games
+- **URL:** `http://localhost/game2/admin/manage_games.php`
+- **Fitur:**
+  - Tambah game baru dengan nama, tipe, deskripsi, thumbnail
+  - Edit game yang sudah ada
+  - Hapus game (akan menghapus semua level dan soal terkait)
+  - Toggle status aktif/nonaktif
+
+#### Kelola Levels
+- **URL:** `http://localhost/game2/admin/manage_levels.php`
+- **Fitur:**
+  - Tambah level untuk setiap game
+  - Set level number, nama, deskripsi
+  - Atur passing score dan time limit
+  - Edit/hapus level
+  - Filter per game
+
+#### Kelola Soal
+- **URL:** `http://localhost/game2/admin/manage_questions.php`
+- **Fitur:**
+  - Support 3 jenis soal:
+    - **Quiz:** Multiple choice dengan 4 pilihan (A/B/C/D)
+    - **Tebak Data:** Soal angka dengan tolerance ±
+    - **Tebak Kata:** Kata dan petunjuk untuk game Hangman
+  - Tambah soal per level
+  - Edit soal yang ada
+  - Hapus soal
+  - Filter per level dan tipe soal
+
+### Cara Menggunakan Admin Panel
+1. Login sebagai admin di `http://localhost/game2/admin/login.php`
+2. Di dashboard, klik tombol **"🎮 Kelola Games"**, **"📊 Kelola Levels"**, atau **"📝 Kelola Soal"**
+3. Untuk menambah game baru:
+   - Klik "➕ Tambah Game"
+   - Isi form (nama, tipe, deskripsi, thumbnail)
+   - Klik "💾 Simpan"
+4. Untuk menambah level:
+   - Pilih game di "Kelola Levels"
+   - Klik "➕ Tambah Level"
+   - Isi level number, nama, passing score, time limit
+5. Untuk menambah soal:
+   - Pilih tipe soal (Quiz/Data/Word)
+   - Pilih level dari dropdown
+   - Klik "➕ Tambah Soal"
+   - Isi form sesuai tipe soal
+   - Klik "💾 Simpan"
+
 ## 🎯 Sistem Level
 
 - Setiap game memiliki **3 level**
@@ -160,8 +226,9 @@ define('BASE_URL', 'http://localhost/game2/');
 - **users** - Data user dan admin
 - **games** - Daftar game yang tersedia
 - **levels** - Level untuk setiap game
-- **questions** - Soal untuk quiz
-- **data_questions** - Soal untuk tebak data
+- **questions** - Soal untuk quiz (multiple choice)
+- **data_questions** - Soal untuk tebak data (angka)
+- **word_questions** - Kata untuk tebak kata (Hangman)
 - **scores** - Rekaman skor user
 - **user_progress** - Progress user di setiap game
 - **achievements** - Pencapaian user
