@@ -135,7 +135,8 @@ function getUserProgress($conn, $user_id, $game_id) {
                     'memory_match' => '🧩',
                     'guess_number' => '🎲',
                     'quick_math' => '⚡',
-                    'guess_word' => '🔤'
+                    'guess_word' => '🔤',
+                    'sort_data' => '📊'
                 ];
                 $game_colors = [
                     'quiz' => '#3b82f6', 
@@ -143,7 +144,8 @@ function getUserProgress($conn, $user_id, $game_id) {
                     'memory_match' => '#f59e0b',
                     'guess_number' => '#8E2B2B',
                     'quick_math' => '#C57F5A',
-                    'guess_word' => '#E9D7A6'
+                    'guess_word' => '#E9D7A6',
+                    'sort_data' => '#6366f1'
                 ];
                 
                 while($game = $games->fetch_assoc()): 

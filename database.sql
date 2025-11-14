@@ -21,8 +21,8 @@ CREATE TABLE users (
 CREATE TABLE games (
     game_id INT AUTO_INCREMENT PRIMARY KEY,
     game_name VARCHAR(100) NOT NULL,
-    -- ditambahkan 'guess_number', 'quick_math', 'guess_word'
-    game_type ENUM('quiz', 'tebak_data', 'memory_match', 'guess_number', 'quick_math', 'guess_word') NOT NULL,
+    -- ditambahkan 'guess_number', 'quick_math', 'guess_word', 'sort_data'
+    game_type ENUM('quiz', 'tebak_data', 'memory_match', 'guess_number', 'quick_math', 'guess_word', 'sort_data') NOT NULL,
     description TEXT,
     thumbnail VARCHAR(255),
     is_active BOOLEAN DEFAULT TRUE,
@@ -142,6 +142,10 @@ INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
 INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
 ('Tebak Kata', 'guess_word', 'Tebak kata tentang statistik dan ekonomi. Seperti permainan Hangman klasik!', 'guess_word.png');
 
+-- Tambahan: game baru "Urut Data" (guest-friendly, educational sorting game)
+INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
+('Urut Data', 'sort_data', 'Latih kemampuan mengurutkan data statistik dari terkecil ke terbesar. Seret dan susun dengan benar!', 'sort_data.png');
+
 -- Insert Levels untuk Quiz Statistik (Game ID 1)
 INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
 (1, 1, 'Pemula - Mengenal Data Dasar', 'Pertanyaan dasar tentang statistik Indonesia', 70),
@@ -250,3 +254,11 @@ FROM levels l WHERE l.game_id = 6 AND l.level_number = 3
 UNION ALL
 SELECT l.level_id, 'KORELASI', 'Hubungan antara dua variabel', 10
 FROM levels l WHERE l.game_id = 6 AND l.level_number = 3;
+
+-- Insert Levels untuk Urut Data (Game ID 7)
+-- Game ini tidak butuh tabel soal terpisah (soal hardcoded di PHP dengan data asli Indonesia)
+INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
+(7, 1, 'Urut Data - Mudah', 'Urutkan data provinsi berdasarkan jumlah penduduk', 70),
+(7, 2, 'Urut Data - Sedang', 'Urutkan data ekonomi Indonesia (inflasi, ekspor, pertumbuhan)', 75),
+(7, 3, 'Urut Data - Sulit', 'Urutkan data statistik kompleks (IPM, kemiskinan, PDRB)', 80);
+

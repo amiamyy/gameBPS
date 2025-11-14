@@ -6,13 +6,14 @@ Website game edukasi interaktif untuk Badan Pusat Statistik dengan 3 jenis perma
 
 ### 🎯 Untuk User
 - **Landing Page Menarik** - Desain modern dengan animasi karakter dan bubble chat
-- **3 Jenis Permainan:**
+- **7 Jenis Permainan:**
   - 🎯 **Quiz Statistik Indonesia** - Pertanyaan seputar data BPS
   - 📊 **Tebak Data Indonesia** - Tebak angka statistik dengan akurat
   - 🧩 **Memory Match Statistik** - Cocokkan kartu data yang sama
   - 🎲 **Tebak Angka** - Game cepat tebak angka (guest friendly)
   - ⚡ **Hitung Cepat** - Latih kemampuan matematika dengan soal hitung cepat dan timer
   - 🔤 **Tebak Kata** - Tebak kata seperti Hangman (guest friendly)
+  - 📊 **Urut Data** - Urutkan data statistik Indonesia (edukatif & interaktif)
 - **Sistem Level** - User harus menyelesaikan level 1 untuk unlock level berikutnya
 - **Tracking Progress** - Skor, level tertinggi, dan achievements
 - **Leaderboard** - Kompetisi dengan pemain lain
@@ -56,7 +57,8 @@ game2/
 │   ├── memory_match.php   # Game Memory Match
 │   ├── guess_number.php   # Game Tebak Angka
 │   ├── quick_math.php     # Game Hitung Cepat
-│   └── guess_word.php     # Game Tebak Kata
+│   ├── guess_word.php     # Game Tebak Kata
+│   └── sort_data.php      # Game Urut Data
 ├── includes/
 │   └── save_score.php     # Handler simpan skor
 ├── pages/
@@ -159,6 +161,14 @@ define('BASE_URL', 'http://localhost/game2/');
 3. Tebak huruf dengan mengklik keyboard virtual
 4. Hindari salah tebak terlalu banyak (maksimal 6 kesalahan)
 5. Selesaikan semua kata untuk skor maksimal
+
+### Urut Data
+1. Pilih "Urut Data" dan pilih level
+2. Baca instruksi urutan yang diminta (terkecil → terbesar)
+3. Seret (drag) dan lepas (drop) kartu data untuk mengurutkan
+4. Klik "Cek Jawaban" untuk validasi
+5. Data yang benar akan hijau, yang salah akan merah
+6. Perbaiki urutan hingga semua benar dan klik "Submit"
 
 ## 🔧 Panel Admin
 
