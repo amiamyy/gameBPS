@@ -132,12 +132,16 @@ function getUserProgress($conn, $user_id, $game_id) {
                 $game_icons = [
                     'quiz' => '❓', 
                     'tebak_data' => '🎯', 
-                    'memory_match' => '🧩'
+                    'memory_match' => '🧩',
+                    'guess_number' => '🎲',
+                    'quick_math' => '⚡'
                 ];
                 $game_colors = [
                     'quiz' => '#3b82f6', 
                     'tebak_data' => '#10b981', 
-                    'memory_match' => '#f59e0b'
+                    'memory_match' => '#f59e0b',
+                    'guess_number' => '#8E2B2B',
+                    'quick_math' => '#C57F5A'
                 ];
                 
                 while($game = $games->fetch_assoc()): 
@@ -148,6 +152,16 @@ function getUserProgress($conn, $user_id, $game_id) {
                     
                     $user_level = getUserProgress($conn, $user_id, $game['game_id']);
                     $game_type = $game['game_type'];
+                    // Get number of levels for this game
+                    $levels_count = 0;
+                    $lvl_stmt = $conn->prepare("SELECT COUNT(*) as cnt FROM levels WHERE game_id = ?");
+                    if ($lvl_stmt) {
+                        $lvl_stmt->bind_param("i", $game['game_id']);
+                        $lvl_stmt->execute();
+                        $lvl_res = $lvl_stmt->get_result()->fetch_assoc();
+                        $levels_count = (int)($lvl_res['cnt'] ?? 0);
+                        $lvl_stmt->close();
+                    }
                     
                     // Get icon and color with fallback
                     $icon = isset($game_icons[$game_type]) ? $game_icons[$game_type] : '🎮';
@@ -168,7 +182,7 @@ function getUserProgress($conn, $user_id, $game_id) {
                     
                     <div class="game-stats">
                         <div class="game-stat-item">
-                            <span>📊</span> 3 Level
+                            <span>📊</span> <?php echo $levels_count > 0 ? $levels_count . ' Level' : '1 Level'; ?>
                         </div>
                         <div class="game-stat-item">
                             <span>⏱️</span> 5 Menit

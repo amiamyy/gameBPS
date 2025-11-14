@@ -10,7 +10,8 @@ Website game edukasi interaktif untuk Badan Pusat Statistik dengan 3 jenis perma
   - 🎯 **Quiz Statistik Indonesia** - Pertanyaan seputar data BPS
   - 📊 **Tebak Data Indonesia** - Tebak angka statistik dengan akurat
   - 🧩 **Memory Match Statistik** - Cocokkan kartu data yang sama
-   - 🎲 **Tebak Angka** - Game cepat tebak angka (guest friendly)
+  - 🎲 **Tebak Angka** - Game cepat tebak angka (guest friendly)
+  - ⚡ **Hitung Cepat** - Latih kemampuan matematika dengan soal hitung cepat dan timer
 - **Sistem Level** - User harus menyelesaikan level 1 untuk unlock level berikutnya
 - **Tracking Progress** - Skor, level tertinggi, dan achievements
 - **Leaderboard** - Kompetisi dengan pemain lain
@@ -45,7 +46,9 @@ game2/
 ├── games/                 # File game
 │   ├── quiz.php           # Game Quiz Statistik
 │   ├── tebak_data.php     # Game Tebak Data
-│   └── memory_match.php   # Game Memory Match
+│   ├── memory_match.php   # Game Memory Match
+│   ├── guess_number.php   # Game Tebak Angka
+│   └── quick_math.php     # Game Hitung Cepat
 ├── includes/
 │   └── save_score.php     # Handler simpan skor
 ├── pages/
@@ -127,6 +130,20 @@ define('BASE_URL', 'http://localhost/game2/');
 2. Klik kartu untuk membalik
 3. Cocokkan 2 kartu yang berpasangan
 4. Selesaikan dengan waktu dan langkah seminimal mungkin
+
+### Tebak Angka
+1. Pilih "Tebak Angka"
+2. Sistem akan memilih angka acak 1-100
+3. Masukkan tebakan Anda
+4. Ikuti petunjuk (terlalu besar/kecil)
+5. Semakin sedikit percobaan, semakin tinggi skor!
+
+### Hitung Cepat
+1. Pilih "Hitung Cepat" dan pilih level (Mudah/Sedang/Sulit)
+2. Jawab soal matematika secepat mungkin
+3. Perhatikan timer yang berjalan
+4. Skor berdasarkan akurasi + bonus waktu tersisa
+5. Klik "Lewati" jika ingin skip soal
 
 ## 🎯 Sistem Level
 

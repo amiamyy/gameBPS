@@ -21,7 +21,8 @@ CREATE TABLE users (
 CREATE TABLE games (
     game_id INT AUTO_INCREMENT PRIMARY KEY,
     game_name VARCHAR(100) NOT NULL,
-    game_type ENUM('quiz', 'tebak_data', 'memory_match') NOT NULL,
+    -- ditambahkan 'guess_number' untuk game Tebak Angka, 'quick_math' untuk Hitung Cepat
+    game_type ENUM('quiz', 'tebak_data', 'memory_match', 'guess_number', 'quick_math') NOT NULL,
     description TEXT,
     thumbnail VARCHAR(255),
     is_active BOOLEAN DEFAULT TRUE,
@@ -119,6 +120,14 @@ INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
 ('Tebak Data Indonesia', 'tebak_data', 'Tebak angka statistik penting Indonesia dengan tepat', 'tebak_data.png'),
 ('Memory Match Statistik', 'memory_match', 'Cocokkan kartu data statistik yang sama', 'memory.png');
 
+-- Tambahan: game baru "Tebak Angka" (guest-friendly)
+INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
+('Tebak Angka', 'guess_number', 'Permainan sederhana: tebak angka dari 1 sampai 100. Cocok untuk permainan cepat dan guest play.', 'guess_number.png');
+
+-- Tambahan: game baru "Hitung Cepat" (guest-friendly)
+INSERT INTO games (game_name, game_type, description, thumbnail) VALUES
+('Hitung Cepat', 'quick_math', 'Latih kemampuan matematika dengan soal hitung cepat. Semakin cepat dan akurat, semakin tinggi skor!', 'quick_math.png');
+
 -- Insert Levels untuk Quiz Statistik (Game ID 1)
 INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
 (1, 1, 'Pemula - Mengenal Data Dasar', 'Pertanyaan dasar tentang statistik Indonesia', 70),
@@ -150,3 +159,17 @@ INSERT INTO levels (game_id, level_number, level_name, description, passing_scor
 (3, 1, 'Level 1 - Match Mudah', 'Cocokkan 6 pasang kartu data', 70),
 (3, 2, 'Level 2 - Match Sedang', 'Cocokkan 8 pasang kartu data', 75),
 (3, 3, 'Level 3 - Match Sulit', 'Cocokkan 10 pasang kartu data', 80);
+
+-- Insert Levels untuk Tebak Angka (Game ID 4)
+-- Jika Anda sudah menambah game lain setelah ini, periksa game_id di DB dan sesuaikan
+INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
+(4, 1, 'Tebak Angka - Dasar', 'Tebak angka antara 1 dan 100. Skor berdasarkan jumlah tebakan (lebih sedikit tebakan = skor lebih tinggi).', 0);
+
+-- Insert Levels untuk Hitung Cepat (Game ID 5)
+-- Level 1: Mudah (penjumlahan & pengurangan, angka kecil)
+-- Level 2: Sedang (tambah perkalian, angka sedang)
+-- Level 3: Sulit (semua operasi termasuk pembagian, angka besar)
+INSERT INTO levels (game_id, level_number, level_name, description, passing_score) VALUES
+(5, 1, 'Hitung Cepat - Mudah', '10 soal penjumlahan & pengurangan sederhana (angka 1-20). Waktu: 60 detik.', 60),
+(5, 2, 'Hitung Cepat - Sedang', '15 soal termasuk perkalian (angka 1-50). Waktu: 90 detik.', 70),
+(5, 3, 'Hitung Cepat - Sulit', '20 soal semua operasi matematika (angka 1-100). Waktu: 120 detik.', 80);
